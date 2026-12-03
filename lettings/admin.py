@@ -1,14 +1,22 @@
+"""Admin configuration for the lettings app."""
+
+from typing import ClassVar
+
 from django.contrib import admin
 
 from lettings.models import Address, Letting
 
 
 class LettingAdmin(admin.ModelAdmin):
-    list_display = [field.name for field in Letting._meta.fields]
+    """Admin for Letting, displaying all model fields in the list view."""
+
+    list_display: ClassVar[list[str]] = [field.name for field in Letting._meta.fields]
 
 
 class AddressAdmin(admin.ModelAdmin):
-    list_display = [field.name for field in Address._meta.fields]
+    """Admin for Address, displaying all model fields in the list view."""
+
+    list_display: ClassVar[list[str]] = [field.name for field in Address._meta.fields]
 
 
 admin.site.register(Letting, LettingAdmin)
