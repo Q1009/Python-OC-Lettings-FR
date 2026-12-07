@@ -1,6 +1,10 @@
 import os
 from pathlib import Path
 
+import sentry_sdk
+import django.db.models.signals
+from sentry_sdk.integrations.django import DjangoIntegration
+
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -114,3 +118,35 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static",]
+
+# Sebtry configuration
+
+sentry_sdk.init(
+    dsn="https://93ced52de56bab4de65fba0694002289@o4512204497879040.ingest.de.sentry.io/4512560491200592",
+    # Check https://docs.sentry.io/platforms/python/data-management/data-collected/ to configure what data is collected
+    data_collection={
+        "user_info": True,
+    },
+    # Enables Tracing.
+    # Set to 1.0 to capture 100% of spans for tracing.
+    # We recommend reducing this value in production.
+    traces_sample_rate=1.0,
+    # Enables Profiling.
+    # Set to 1.0 to profile 100% of sessions.
+    profile_session_sample_rate=1.0,
+    # Profiles are collected while there is an active span.
+    profile_lifecycle="trace",
+    # Options
+    integrations=[
+        DjangoIntegration(
+            middleware_spans=True,
+            signals_spans=True,
+            signals_denylist=[
+                django.db.models.signals.pre_init,
+                django.db.models.signals.post_init,
+            ],
+            cache_spans=False,
+            http_methods_to_capture=("GET",),
+        ),
+    ],
+)

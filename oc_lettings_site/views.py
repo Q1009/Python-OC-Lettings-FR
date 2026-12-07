@@ -12,3 +12,8 @@ def index(request):
     :rtype: django.http.HttpResponse
     """
     return render(request, "index.html")
+
+
+def trigger_error(request):
+    """."""
+    1 / 0
