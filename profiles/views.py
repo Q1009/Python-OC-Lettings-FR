@@ -3,6 +3,7 @@
 import time
 
 import sentry_sdk
+from django.http import Http404
 from django.shortcuts import render
 
 from profiles.models import Profile
@@ -83,7 +84,13 @@ def profile(request, username):
     :return: The rendered profile page.
     :rtype: django.http.HttpResponse
     """
-    profile = Profile.objects.get(user__username=username)
+    try:
+        profile = Profile.objects.get(user__username=username)
+    except Profile.DoesNotExist:
+        sentry_sdk.capture_exception(
+            extras={"username": username, "url": request.path}
+        )
+        raise Http404(f"Profile '{username}' not found")
     context = {"profile": profile}
 
     # Log a custom Sentry event for analytics/alerting on detail page visits.

@@ -3,6 +3,7 @@
 import time
 
 import sentry_sdk
+from django.http import Http404
 from django.shortcuts import render
 
 from lettings.models import Letting
@@ -83,7 +84,13 @@ def letting(request, letting_id):
     :return: The rendered letting page with its title and address.
     :rtype: django.http.HttpResponse
     """
-    letting = Letting.objects.get(id=letting_id)
+    try:
+        letting = Letting.objects.get(id=letting_id)
+    except Letting.DoesNotExist:
+        sentry_sdk.capture_exception(
+            extras={"letting_id": letting_id, "url": request.path}
+        )
+        raise Http404(f"Letting {letting_id} not found")
     context = {
         "title": letting.title,
         "address": letting.address,
