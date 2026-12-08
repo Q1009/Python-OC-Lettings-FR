@@ -1,25 +1,28 @@
 import os
 from pathlib import Path
 
-import sentry_sdk
 import django.db.models.signals
+import sentry_sdk
+from dotenv import load_dotenv
 from sentry_sdk.integrations.django import DjangoIntegration
 
 # Build paths inside the project like this: os.path.join(BASE_DIR, ...)
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+load_dotenv()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/3.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'fp$9^593hsriajg$_%=5trot9g!1qa@ew(o-1#@=&4%=hp46(s'
+SECRET_KEY = os.environ["SECRET_KEY"]
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "True") == "True"
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1']
-# ALLOWED_HOSTS = ['localhost', '127.0.0.1']
+ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS").split(",")
+
+SENTRY_DSN = os.getenv("SENTRY_DSN")
 
 
 # Application definition
@@ -119,10 +122,10 @@ STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / "static",]
 
-# Sebtry configuration
+# Sentry configuration
 
 sentry_sdk.init(
-    dsn="https://93ced52de56bab4de65fba0694002289@o4512204497879040.ingest.de.sentry.io/4512560491200592",
+    dsn=SENTRY_DSN,
     # Check https://docs.sentry.io/platforms/python/data-management/data-collected/ to configure what data is collected
     data_collection={
         "user_info": True,
