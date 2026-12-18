@@ -126,3 +126,19 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
             ${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:latest
+
+      - name: Pull image from Docker Hub
+        run: docker pull ${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
+
+      - name: Start server from pushed image and smoke test
+        run: |
+          docker run -d --name oc-lettings-smoke -p 8000:8000 \
+            -e SECRET_KEY="$SECRET_KEY" \
+            -e DEBUG="$DEBUG" \
+            -e ALLOWED_HOSTS="$ALLOWED_HOSTS" \
+            -e SENTRY_DSN="$SENTRY_DSN" \
+            ${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.sha }}
+          sleep 5
+          curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8000/
+          docker stop oc-lettings-smoke
+          docker rm oc-lettings-smoke
