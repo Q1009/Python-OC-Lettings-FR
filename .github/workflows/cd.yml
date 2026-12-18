@@ -3,7 +3,7 @@ name: CD
 on:
   workflow_run:
     workflows: ["CI"]
-    branches: [main]
+    branches: [develop]
     types: [completed]
 
 # Shared environment — values come from GitHub secrets.
@@ -54,3 +54,17 @@ jobs:
           curl -fsS -o /dev/null -w 'HTTP %{http_code}\n' http://localhost:8000/
           docker stop oc-lettings-smoke
           docker rm oc-lettings-smoke
+
+  deploy:
+    needs: package
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy image to Render
+        run: |
+          curl -fsS -X POST \
+            "https://api.render.com/v1/services/${{ secrets.RENDER_SERVICE_ID }}/deploys" \
+            -H "Authorization: Bearer ${{ secrets.RENDER_API_KEY }}" \
+            -H "Content-Type: application/json" \
+            -d '{"image": "${{ secrets.DOCKERHUB_USERNAME }}/oc-lettings:${{ github.event.workflow_run.head_sha }}"}'
