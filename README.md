@@ -1,45 +1,44 @@
-## Résumé
+## Summary
 
-Site web d'Orange County Lettings
+Website for Orange County Lettings
 
-## Développement local
+## Local Development
 
-### Prérequis
+### Prerequisites
 
-- Compte GitHub avec accès en lecture à ce repository
+- GitHub account with read access to this repository
 - Git CLI
 - SQLite3 CLI
-- Interpréteur Python, version 3.6 ou supérieure
+- Python interpreter, version 3.6 or higher
 
-Dans le reste de la documentation sur le développement local, il est supposé que la commande `python` de votre OS shell exécute l'interpréteur Python ci-dessus (à moins qu'un environnement virtuel ne soit activé).
+In the rest of the local development documentation, it is assumed that the `python` command in your OS shell runs the Python interpreter above (unless a virtual environment is activated).
 
 ### macOS / Linux
 
-#### Cloner le repository
+#### Clone the repository
 
 - `cd /path/to/put/project/in`
 - `git clone https://github.com/OpenClassrooms-Student-Center/Python-OC-Lettings-FR.git`
 
-#### Créer l'environnement virtuel
+#### Create the virtual environment
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `python -m venv venv`
-- `apt-get install python3-venv` (Si l'étape précédente comporte des erreurs avec un paquet non trouvé sur Ubuntu)
-- Activer l'environnement `source venv/bin/activate`
-- Confirmer que la commande `python` exécute l'interpréteur Python dans l'environnement virtuel
-`which python`
-- Confirmer que la version de l'interpréteur Python est la version 3.6 ou supérieure `python --version`
-- Confirmer que la commande `pip` exécute l'exécutable pip dans l'environnement virtuel, `which pip`
-- Pour désactiver l'environnement, `deactivate`
+- `apt-get install python3-venv` (If the previous step has errors with a package not found on Ubuntu)
+- Activate the environment: `source venv/bin/activate`
+- Confirm that the `python` command runs the Python interpreter in the virtual environment: `which python`
+- Confirm that the interpreter version is 3.6 or higher: `python --version`
+- Confirm that the `pip` command runs the pip executable in the virtual environment: `which pip`
+- To deactivate the environment: `deactivate`
 
-#### Exécuter le site
+#### Run the site
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
 - `pip install --requirement requirements.txt`
 - `python manage.py runserver`
-- Aller sur `http://localhost:8000` dans un navigateur.
-- Confirmer que le site fonctionne et qu'il est possible de naviguer (vous devriez voir plusieurs profils et locations).
+- Go to `http://localhost:8000` in a browser.
+- Confirm that the site works and that navigation is possible (you should see several profiles and lettings).
 
 #### Linting
 
@@ -47,33 +46,112 @@ Dans le reste de la documentation sur le développement local, il est supposé q
 - `source venv/bin/activate`
 - `flake8`
 
-#### Tests unitaires
+#### Unit tests
 
 - `cd /path/to/Python-OC-Lettings-FR`
 - `source venv/bin/activate`
 - `pytest`
 
-#### Base de données
+#### Database
 
 - `cd /path/to/Python-OC-Lettings-FR`
-- Ouvrir une session shell `sqlite3`
-- Se connecter à la base de données `.open oc-lettings-site.sqlite3`
-- Afficher les tables dans la base de données `.tables`
-- Afficher les colonnes dans le tableau des profils, `pragma table_info(Python-OC-Lettings-FR_profile);`
-- Lancer une requête sur la table des profils, `select user_id, favorite_city from
-  Python-OC-Lettings-FR_profile where favorite_city like 'B%';`
-- `.quit` pour quitter
+- Open a shell session: `sqlite3`
+- Connect to the database: `.open oc-lettings-site.sqlite3`
+- Display tables in the database: `.tables`
+- Display columns in the profiles table: `pragma table_info(Python-OC-Lettings-FR_profile);`
+- Run a query on the profiles table: `select user_id, favorite_city from Python-OC-Lettings-FR_profile where favorite_city like 'B%';`
+- `.quit` to exit
 
-#### Panel d'administration
+#### Admin panel
 
-- Aller sur `http://localhost:8000/admin`
-- Connectez-vous avec l'utilisateur `admin`, mot de passe `Abc1234!`
+- Go to `http://localhost:8000/admin`
+- Log in with username `admin`, password `Abc1234!`
 
 ### Windows
 
-Utilisation de PowerShell, comme ci-dessus sauf :
+Using PowerShell, same as above except:
 
-- Pour activer l'environnement virtuel, `.\venv\Scripts\Activate.ps1` 
-- Remplacer `which <my-command>` par `(Get-Command <my-command>).Path`
+- To activate the virtual environment: `.\venv\Scripts\Activate.ps1`
+- Replace `which <my-command>` with `(Get-Command <my-command>).Path`
 
-#####
+## Deployment
+
+### Overview
+
+Deployment is fully automated via GitHub Actions and follows this flow:
+
+```
+Push on main
+  → CI (compile, test, lint)
+  → Package: build and push Docker image to Docker Hub (tags: <sha> and latest)
+  → CD: call Render API to deploy the <sha>-tagged image to the Render service
+```
+
+1. **CI** (`.github/workflows/ci.yml`): triggers on every push. Runs in order: Django check (`manage.py check`), tests with coverage >= 80%, flake8 lint. If the branch is `main` and everything passes, the `package` job builds the Docker image (multi-arch `linux/amd64` and `linux/arm64`) and pushes it to Docker Hub with two tags: the commit SHA and `latest`.
+
+2. **CD** (`.github/workflows/cd.yml`): triggers automatically at the end of the CI workflow on the `main` branch, only if CI succeeded. It calls the Render REST API to redeploy the service with the Docker image tagged with the commit SHA.
+
+### Required configuration
+
+#### GitHub secrets
+
+Configure the following secrets in **Settings → Secrets and variables → Actions** of the GitHub repository:
+
+| Secret | Description |
+|--------|-------------|
+| `SECRET_KEY` | Django secret key (required, used by `settings.py`) |
+| `DEBUG` | `True` or `False` (default: `True` if absent) |
+| `ALLOWED_HOSTS` | Comma-separated list of allowed hosts, e.g.: `mysite.onrender.com,localhost` |
+| `SENTRY_DSN` | Sentry DSN for error tracking (optional) |
+| `DOCKERHUB_USERNAME` | Docker Hub username |
+| `DOCKERHUB_TOKEN` | Docker Hub access token (Settings → Security → New access token) |
+| `RENDER_SERVICE_ID` | Render service ID (visible in the Render dashboard URL: `https://dashboard.render.com/web/srv-xxxx`) |
+| `RENDER_API_KEY` | Render API key (Render Dashboard → Account Settings → API Keys) |
+
+#### Render service
+
+The Render service must be configured as a **Web Service** with the following settings:
+
+- **Runtime**: `Docker` (deployment from a Docker image, not from a Git repo)
+- **Environment variables** to set in the Render dashboard:
+  - `SECRET_KEY`: same value as the GitHub secret
+  - `DEBUG`: `False` in production
+  - `ALLOWED_HOSTS`: the Render domain, e.g.: `my-app.onrender.com`
+  - `SENTRY_DSN`: (optional)
+  - `PORT`: Render injects it automatically (default: 8000 in the Dockerfile)
+
+### Deployment steps
+
+Deployment is **automatic**: simply push code to the `main` branch.
+
+1. **Verify CI passes**: go to the **Actions** tab of the GitHub repository and confirm the CI workflow is green (compile, test, lint, package).
+
+2. **Verify Docker push**: the `package` job must have pushed the image to Docker Hub. Check `https://hub.docker.com/r/<DOCKERHUB_USERNAME>/oc-lettings/tags` that the `<sha>` and `latest` tags are present.
+
+3. **Verify CD triggering**: in the **Actions** tab, the CD workflow must have triggered automatically after CI finished. If it failed, check the logs of the `Deploy image to Render` step.
+
+4. **Verify deployment on Render**: go to the Render dashboard, the service should show a new deployment event in progress or completed. Once finished, the application is accessible at the service URL (e.g.: `https://my-app.onrender.com`).
+
+#### Manual deployment (fallback)
+
+If automatic CD fails, you can manually redeploy:
+
+```bash
+curl -fsS -X POST \
+  "https://api.render.com/v1/services/<RENDER_SERVICE_ID>/deploys" \
+  -H "Authorization: Bearer <RENDER_API_KEY>" \
+  -H "Content-Type: application/json" \
+  -d '{"image": "<DOCKERHUB_USERNAME>/oc-lettings:<COMMIT_SHA>"}'
+```
+
+Replace `<RENDER_SERVICE_ID>`, `<RENDER_API_KEY>`, `<DOCKERHUB_USERNAME>` and `<COMMIT_SHA>` with the corresponding values. Alternatively, you can use `latest` to replace `<COMMIT_SHA>`.
+
+#### Troubleshooting
+
+| Symptom | Probable cause | Solution |
+|----------|---------------|----------|
+| The `package` job does not start | The branch is not `main` | Push to `main` |
+| CD does not trigger | CI failed | Fix the CI error first |
+| `401` error on Render call | `RENDER_API_KEY` invalid or expired | Regenerate the API key on Render |
+| `404` error on Render call | `RENDER_SERVICE_ID` incorrect | Check the ID in the Render dashboard URL |
+| Image does not start on Render | Missing environment variables | Check `SECRET_KEY`, `ALLOWED_HOSTS`, `DEBUG` in the Render dashboard |
