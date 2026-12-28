@@ -74,6 +74,42 @@ Using PowerShell, same as above except:
 - To activate the virtual environment: `.\venv\Scripts\Activate.ps1`
 - Replace `which <my-command>` with `(Get-Command <my-command>).Path`
 
+### Run the Docker image locally
+
+Test the published Docker image without installing Python or the project dependencies. Requires Docker Desktop (macOS/Windows) or Docker Engine (Linux) to be installed and running. The image is multi-arch (`linux/amd64` and `linux/arm64`), so it works on both Intel and Apple Silicon Macs. The commands below are identical on macOS, Linux and Windows (PowerShell).
+
+#### Pull the image
+
+- `docker pull <DOCKERHUB_USERNAME>/oc-lettings:latest`
+
+#### Run a container
+
+```bash
+docker run -d --name oc-lettings -p 8000:8000 \
+  -e SECRET_KEY="local-test-key" \
+  -e DEBUG="True" \
+  -e ALLOWED_HOSTS="localhost,127.0.0.1" \
+  <DOCKERHUB_USERNAME>/oc-lettings:latest
+```
+
+- `-d` runs the container in the background (detached mode) and gives your terminal back immediately.
+- `-p 8000:8000` publishes the container's port 8000 on your machine.
+- `SECRET_KEY` and `ALLOWED_HOSTS` are mandatory: the application crashes without them (the `.env` file is not copied into the image). Any value works locally — the key is only used to sign session cookies and CSRF tokens, it is not verified against anything. Do not reuse your production key.
+- `SENTRY_DSN` is optional; omit it locally.
+
+#### Test the site
+
+- Go to `http://localhost:8000` in a browser.
+- Confirm that the site works and that navigation is possible (you should see several profiles and lettings).
+- Admin panel: go to `http://localhost:8000/admin` and log in with username `admin`, password `Abc1234!`.
+
+#### Manage the container
+
+- View the logs: `docker logs -f oc-lettings`
+- Stop the container: `docker stop oc-lettings`
+- Start it again: `docker start oc-lettings`
+- Remove the container: `docker rm oc-lettings`
+
 ## Deployment
 
 ### Overview

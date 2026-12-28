@@ -103,7 +103,7 @@ jobs:
 
   package:
     needs: lint
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
 
     steps:
