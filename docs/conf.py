@@ -16,25 +16,18 @@ author = "Quentin Tellier"
 extensions = []
 
 templates_path = ["_templates"]
-# The topic files are included into index.rst with the ".. include::"
-# directive, so they are excluded from the standalone build.
-exclude_patterns = [
-    "_build",
-    "Thumbs.db",
-    ".DS_Store",
-    "project_description.rst",
-    "installation.rst",
-    "quick_start.rst",
-    "technologies.rst",
-    "database.rst",
-    "interfaces.rst",
-    "usage.rst",
-    "deployment.rst",
-]
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 
 # -- Options for HTML output -------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#options-for-html-output
 
-html_theme = "alabaster"
+html_theme = "sphinx_rtd_theme"
 html_static_path = ["_static"]
+
+# Custom template context: URL of the OC Lettings website homepage, used by
+# the breadcrumbs.html template override (docs/_templates/breadcrumbs.html)
+# to replace the theme's "View page source" link.
+html_context = {
+    "website_homepage_url": "https://oc-lettings-m0gc.onrender.com",
+}

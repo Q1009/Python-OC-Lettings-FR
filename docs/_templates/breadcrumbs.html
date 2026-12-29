@@ -1,0 +1,10 @@
+{% extends "!sphinx_rtd_theme/breadcrumbs.html" %}
+
+{# Replace the theme's "View page source" link (which points to the
+   reStructuredText source) with a link to the OC Lettings website homepage.
+   The URL is defined once in conf.py (html_context.website_homepage_url). #}
+{%- block breadcrumbs_aside %}
+  <li class="wy-breadcrumbs-aside">
+    <a href="{{ website_homepage_url }}"> {{ _('Website homepage') }}</a>
+  </li>
+{%- endblock %}

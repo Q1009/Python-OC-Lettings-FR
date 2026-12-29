@@ -7,11 +7,18 @@ This document is the technical specification of the **OC Lettings** project
 (Orange County Lettings). It describes the architecture, the data model, the
 programming interfaces and the operation procedures of the application.
 
-.. include:: project_description.rst
-.. include:: installation.rst
-.. include:: quick_start.rst
-.. include:: technologies.rst
-.. include:: database.rst
-.. include:: interfaces.rst
-.. include:: usage.rst
-.. include:: deployment.rst
+Each part of the documentation is a separate page, listed in the table of
+contents below and in the navigation menu on the left.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+
+   project_description
+   installation
+   quick_start
+   technologies
+   database
+   interfaces
+   usage
+   deployment

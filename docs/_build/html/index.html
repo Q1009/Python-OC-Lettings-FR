@@ -1,1020 +1,184 @@
+
+
 <!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-<html lang="en" data-content_root="./">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OC Lettings — Technical Specification &mdash; oc-lettings  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
 
-    <title>OC Lettings — Technical Specification &#8212; oc-lettings  documentation</title>
-    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
-    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
-    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
-    <script src="_static/documentation_options.js?v=5929fcd5"></script>
-    <script src="_static/doctools.js?v=fd6eb6e6"></script>
-    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-   
-  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
-  
+    <link rel="next" title="Project Description" href="project_description.html" /> 
+</head>
 
-  
-  
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
 
-  </head><body>
-  
-
-    <div class="document">
-      <div class="documentwrapper">
-        <div class="bodywrapper">
           
+          
+          <a href="#" class="icon icon-home">
+            oc-lettings
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="project_description.html">Project Description</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="technologies.html">Technologies and Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="database.html">Database and Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interfaces.html">Programming Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deployment.html">Deployment and Operations</a></li>
+</ul>
 
-          <div class="body" role="main">
-            
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">oc-lettings</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">OC Lettings — Technical Specification</li>
+  <li class="wy-breadcrumbs-aside">
+    <a href="https://oc-lettings-m0gc.onrender.com"> Website homepage</a>
+  </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
   <section id="oc-lettings-technical-specification">
-<h1>OC Lettings — Technical Specification<a class="headerlink" href="#oc-lettings-technical-specification" title="Link to this heading">¶</a></h1>
+<h1>OC Lettings — Technical Specification<a class="headerlink" href="#oc-lettings-technical-specification" title="Link to this heading"></a></h1>
 <p>This document is the technical specification of the <strong>OC Lettings</strong> project
 (Orange County Lettings). It describes the architecture, the data model, the
 programming interfaces and the operation procedures of the application.</p>
-<section id="project-description">
-<span id="id1"></span><h2>Project Description<a class="headerlink" href="#project-description" title="Link to this heading">¶</a></h2>
-<section id="purpose">
-<h3>Purpose<a class="headerlink" href="#purpose" title="Link to this heading">¶</a></h3>
-<p>OC Lettings is the website of <strong>Orange County Lettings</strong>, a real-estate agency
-based in Orange County, California. The application lets visitors browse the
-catalog of rental properties (<em>lettings</em>) and the catalog of registered user
-profiles.</p>
-<p>The project started as a proof of concept built during the OpenClassrooms
-“Python Application Developer” path (project 13) and has since been hardened
-with automated tests, continuous integration, containerization, continuous
-deployment and error monitoring.</p>
-</section>
-<section id="main-features">
-<h3>Main features<a class="headerlink" href="#main-features" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>Home page giving access to the two catalogs.</p></li>
-<li><p>Lettings catalog: list of all rentals and a detail page per rental
-(title and full address).</p></li>
-<li><p>Profiles catalog: list of all user profiles and a detail page per profile
-(user information and favorite city).</p></li>
-<li><p>Administration back-office (Django admin) to manage addresses, lettings,
-profiles and users.</p></li>
-<li><p>Error monitoring and custom metrics through Sentry.</p></li>
-<li><p>Custom 404 and 500 error pages.</p></li>
-</ul>
-</section>
-<section id="applications">
-<h3>Applications<a class="headerlink" href="#applications" title="Link to this heading">¶</a></h3>
-<p>The project follows the standard Django split between a <em>project</em> (the
-configuration package) and <em>applications</em> (the business logic):</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Component</p></th>
-<th class="head"><p>Role</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">oc_lettings_site</span></code></p></td>
-<td><p>Project configuration: settings, root URL configuration, home page and
-Sentry test view.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lettings</span></code></p></td>
-<td><p>Lettings catalog: <code class="docutils literal notranslate"><span class="pre">Address</span></code> and <code class="docutils literal notranslate"><span class="pre">Letting</span></code> models, list and detail
-views, URL routes, admin configuration, tests.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profiles</span></code></p></td>
-<td><p>Profiles catalog: <code class="docutils literal notranslate"><span class="pre">Profile</span></code> model, list and detail views, URL routes,
-admin configuration, tests.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="repository-layout">
-<h3>Repository layout<a class="headerlink" href="#repository-layout" title="Link to this heading">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Python-OC-Lettings-FR/
-+-- manage.py                  # Django command-line utility
-+-- oc_lettings_site/          # Project package (settings, urls, views)
-+-- lettings/                  # Lettings application
-|   +-- models.py
-|   +-- views.py
-|   +-- urls.py
-|   +-- admin.py
-|   +-- migrations/
-|   +-- tests/
-+-- profiles/                  # Profiles application (same structure)
-+-- templates/                 # HTML templates (base, index, 404, 500, ...)
-+-- static/                    # CSS, JavaScript, images and fonts
-+-- docs/                      # Sphinx documentation (this document)
-+-- Dockerfile                 # Container image definition
-+-- requirements.txt           # Python dependencies
-+-- setup.cfg                  # flake8, pytest and coverage configuration
-+-- .github/workflows/         # CI and CD pipelines (GitHub Actions)
-+-- oc-lettings-site.sqlite3   # SQLite database
-</pre></div>
-</div>
-</section>
-</section>
-<section id="installation">
-<span id="id2"></span><h2>Installation<a class="headerlink" href="#installation" title="Link to this heading">¶</a></h2>
-<section id="prerequisites">
-<h3>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Tool</p></th>
-<th class="head"><p>Version</p></th>
-<th class="head"><p>Notes</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Python</p></td>
-<td><p>3.13</p></td>
-<td><p>Version used by the CI pipeline and the Docker image.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Git</p></td>
-<td><p>any recent version</p></td>
-<td><p>Required to clone the repository.</p></td>
-</tr>
-<tr class="row-even"><td><p>Docker (optional)</p></td>
-<td><p>any recent version</p></td>
-<td><p>Only required to build or run the container image.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="get-the-sources">
-<h3>Get the sources<a class="headerlink" href="#get-the-sources" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Q1009/Python-OC-Lettings-FR.git
-<span class="nb">cd</span><span class="w"> </span>Python-OC-Lettings-FR
-</pre></div>
-</div>
-</section>
-<section id="create-the-virtual-environment">
-<h3>Create the virtual environment<a class="headerlink" href="#create-the-virtual-environment" title="Link to this heading">¶</a></h3>
-<p>macOS / Linux:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-</pre></div>
-</div>
-<p>Windows (PowerShell):</p>
-<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">-m</span> <span class="n">venv</span> <span class="n">venv</span>
-<span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
-</pre></div>
-</div>
-</section>
-<section id="install-the-dependencies">
-<h3>Install the dependencies<a class="headerlink" href="#install-the-dependencies" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-</pre></div>
-</div>
-</section>
-<section id="configure-the-environment">
-<h3>Configure the environment<a class="headerlink" href="#configure-the-environment" title="Link to this heading">¶</a></h3>
-<p>The application reads its configuration from environment variables, loaded
-from a <code class="docutils literal notranslate"><span class="pre">.env</span></code> file at the repository root (via <code class="docutils literal notranslate"><span class="pre">python-dotenv</span></code>). Create
-this file with the following content:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SECRET_KEY</span><span class="o">=</span>any-long-random-string
-<span class="nv">DEBUG</span><span class="o">=</span>True
-<span class="nv">ALLOWED_HOSTS</span><span class="o">=</span>localhost,127.0.0.1
-<span class="nv">SENTRY_DSN</span><span class="o">=</span>
-</pre></div>
-</div>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Variable</p></th>
-<th class="head"><p>Required</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code></p></td>
-<td><p>yes</p></td>
-<td><p>Django secret key used to sign session cookies and CSRF tokens.
-The application refuses to start without it.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code></p></td>
-<td><p>no</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">True</span></code> enables debug mode (default). Set to <code class="docutils literal notranslate"><span class="pre">False</span></code> in production.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code></p></td>
-<td><p>yes</p></td>
-<td><p>Comma-separated list of hostnames the site is allowed to serve.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code></p></td>
-<td><p>no</p></td>
-<td><p>Sentry DSN used for error monitoring and custom metrics.
-Leave empty to disable Sentry.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="start-the-development-server">
-<h3>Start the development server<a class="headerlink" href="#start-the-development-server" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>runserver
-</pre></div>
-</div>
-<p>The site is then available at <a class="reference external" href="http://localhost:8000">http://localhost:8000</a> and the admin back-office
-at <a class="reference external" href="http://localhost:8000/admin">http://localhost:8000/admin</a>.</p>
-</section>
-</section>
-<section id="quick-start-guide">
-<span id="quick-start"></span><h2>Quick Start Guide<a class="headerlink" href="#quick-start-guide" title="Link to this heading">¶</a></h2>
-<p>This guide takes you from a fresh clone to a running site in a few commands.
-Detailed explanations for each step are given in the
-<a class="reference internal" href="#installation"><span class="std std-ref">installation</span></a> section.</p>
-<section id="run-the-site-locally-macos-linux">
-<h3>Run the site locally (macOS / Linux)<a class="headerlink" href="#run-the-site-locally-macos-linux" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/&lt;your-organization&gt;/Python-OC-Lettings-FR.git
-<span class="nb">cd</span><span class="w"> </span>Python-OC-Lettings-FR
-python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
-<span class="nb">source</span><span class="w"> </span>venv/bin/activate
-pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
-</pre></div>
-</div>
-<p>Create the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file (see <a class="reference internal" href="#installation"><span class="std std-ref">installation</span></a>), then:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>runserver
-</pre></div>
-</div>
-<p>Open <a class="reference external" href="http://localhost:8000">http://localhost:8000</a> in a browser. The admin back-office is available
-at <a class="reference external" href="http://localhost:8000/admin">http://localhost:8000/admin</a>.</p>
-</section>
-<section id="verify-the-installation">
-<h3>Verify the installation<a class="headerlink" href="#verify-the-installation" title="Link to this heading">¶</a></h3>
-<p>Run the test suite and the linter:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pytest
-flake8
-</pre></div>
-</div>
-</section>
-<section id="run-with-docker">
-<h3>Run with Docker<a class="headerlink" href="#run-with-docker" title="Link to this heading">¶</a></h3>
-<p>Build and run the image locally:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>build<span class="w"> </span>-t<span class="w"> </span>oc-lettings<span class="w"> </span>.
-docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>oc-lettings<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span><span class="s2">"local-test-key"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">DEBUG</span><span class="o">=</span><span class="s2">"True"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">ALLOWED_HOSTS</span><span class="o">=</span><span class="s2">"localhost,127.0.0.1"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>oc-lettings
-</pre></div>
-</div>
-<p>Or pull the published image instead of building it:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:latest
-docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>oc-lettings<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span><span class="s2">"local-test-key"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">DEBUG</span><span class="o">=</span><span class="s2">"True"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">ALLOWED_HOSTS</span><span class="o">=</span><span class="s2">"localhost,127.0.0.1"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:latest
-</pre></div>
-</div>
-<p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code> and <code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code> are mandatory: the application crashes
-without them (the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file is not copied into the image). Any value works
-locally; do not reuse the production key.</p>
-</section>
-</section>
-<section id="technologies-and-languages">
-<span id="technologies"></span><h2>Technologies and Languages<a class="headerlink" href="#technologies-and-languages" title="Link to this heading">¶</a></h2>
-<section id="programming-languages">
-<h3>Programming languages<a class="headerlink" href="#programming-languages" title="Link to this heading">¶</a></h3>
-<p>The application back-end is written in <strong>Python</strong> (version 3.13, see the
-<code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> and the CI matrix). Pages are rendered with the <strong>Django
-template language</strong> (HTML), and the front-end assets are plain <strong>CSS</strong> and
-<strong>JavaScript</strong>. This documentation is written in <strong>reStructuredText</strong>.</p>
-</section>
-<section id="framework-and-libraries">
-<h3>Framework and libraries<a class="headerlink" href="#framework-and-libraries" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Technology</p></th>
-<th class="head"><p>Role</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.djangoproject.com/">Django</a></p></td>
-<td><p>Web framework: ORM, URL routing, template engine, admin back-office.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://docs.sentry.io/platforms/python/">Sentry SDK</a> (<code class="docutils literal notranslate"><span class="pre">sentry-sdk</span></code>)</p></td>
-<td><p>Error monitoring and custom metrics (counters, gauges, distributions).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python-dotenv</span></code></p></td>
-<td><p>Loads environment variables from the <code class="docutils literal notranslate"><span class="pre">.env</span></code> file.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.sqlite.org/">SQLite</a></p></td>
-<td><p>Embedded relational database (file <code class="docutils literal notranslate"><span class="pre">oc-lettings-site.sqlite3</span></code>).</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="development-and-quality-tools">
-<h3>Development and quality tools<a class="headerlink" href="#development-and-quality-tools" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Tool</p></th>
-<th class="head"><p>Role</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pytest</span></code> / <code class="docutils literal notranslate"><span class="pre">pytest-django</span></code></p></td>
-<td><p>Test runner and Django integration.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pytest-cov</span></code> / <code class="docutils literal notranslate"><span class="pre">coverage</span></code></p></td>
-<td><p>Code coverage measurement (minimum 80% enforced in CI).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flake8</span></code></p></td>
-<td><p>Style and quality checks (max line length 99, see <code class="docutils literal notranslate"><span class="pre">setup.cfg</span></code>).</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://www.sphinx-doc.org/">Sphinx</a></p></td>
-<td><p>Documentation generator; sources in reStructuredText (<code class="docutils literal notranslate"><span class="pre">docs/</span></code>).</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="infrastructure">
-<h3>Infrastructure<a class="headerlink" href="#infrastructure" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Technology</p></th>
-<th class="head"><p>Role</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><a class="reference external" href="https://www.docker.com/">Docker</a></p></td>
-<td><p>Container image (<code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code> base, multi-arch amd64/arm64).</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://hub.docker.com/">Docker Hub</a></p></td>
-<td><p>Registry storing the published images.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference external" href="https://docs.github.com/actions">GitHub Actions</a></p></td>
-<td><p>CI pipeline (compile, test, lint, package) and CD pipeline (deploy).</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference external" href="https://render.com/">Render</a></p></td>
-<td><p>Hosting platform running the deployed container.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="database-and-data-models">
-<span id="database"></span><h2>Database and Data Models<a class="headerlink" href="#database-and-data-models" title="Link to this heading">¶</a></h2>
-<section id="database-engine">
-<h3>Database engine<a class="headerlink" href="#database-engine" title="Link to this heading">¶</a></h3>
-<p>The application uses <strong>SQLite</strong> (see <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> in
-<code class="docutils literal notranslate"><span class="pre">oc_lettings_site/settings.py</span></code>). The database is stored in a single file,
-<code class="docutils literal notranslate"><span class="pre">oc-lettings-site.sqlite3</span></code>, at the repository root. A pre-filled database is
-shipped with the project; the schema can be recreated at any time with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
-</pre></div>
-</div>
-</section>
-<section id="data-models">
-<h3>Data models<a class="headerlink" href="#data-models" title="Link to this heading">¶</a></h3>
-<p>Three business models are defined, spread over two applications. They rely on
-the built-in <code class="docutils literal notranslate"><span class="pre">django.contrib.auth</span></code> models (notably <code class="docutils literal notranslate"><span class="pre">User</span></code>).</p>
-<section id="address-lettings-app">
-<h4>Address (<code class="docutils literal notranslate"><span class="pre">lettings</span></code> app)<a class="headerlink" href="#address-lettings-app" title="Link to this heading">¶</a></h4>
-<p>Postal address of a letting. Database table: <code class="docutils literal notranslate"><span class="pre">lettings_address</span></code>.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Constraints</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">AutoField</span></code></p></td>
-<td><p>primary key</p></td>
-<td><p>Internal identifier.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PositiveIntegerField</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MaxValueValidator(9999)</span></code></p></td>
-<td><p>House number (at most 4 digits).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">street</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CharField(64)</span></code></p></td>
-<td><p>required</p></td>
-<td><p>Street name.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">city</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CharField(64)</span></code></p></td>
-<td><p>required</p></td>
-<td><p>City name.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CharField(2)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MinLengthValidator(2)</span></code></p></td>
-<td><p>Two-letter state code.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zip_code</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">PositiveIntegerField</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MaxValueValidator(99999)</span></code></p></td>
-<td><p>ZIP code (at most 5 digits).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">country_iso_code</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CharField(3)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">MinLengthValidator(3)</span></code></p></td>
-<td><p>Three-letter ISO country code.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="letting-lettings-app">
-<h4>Letting (<code class="docutils literal notranslate"><span class="pre">lettings</span></code> app)<a class="headerlink" href="#letting-lettings-app" title="Link to this heading">¶</a></h4>
-<p>A rental property. Database table: <code class="docutils literal notranslate"><span class="pre">lettings_letting</span></code>.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Constraints</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">AutoField</span></code></p></td>
-<td><p>primary key</p></td>
-<td><p>Internal identifier.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CharField(256)</span></code></p></td>
-<td><p>required</p></td>
-<td><p>Title of the letting.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">address</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OneToOneField(Address)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">on_delete=CASCADE</span></code></p></td>
-<td><p>Address of the property. Each letting has exactly one address and each
-address belongs to at most one letting.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="profile-profiles-app">
-<h4>Profile (<code class="docutils literal notranslate"><span class="pre">profiles</span></code> app)<a class="headerlink" href="#profile-profiles-app" title="Link to this heading">¶</a></h4>
-<p>Extension of the built-in Django user. Database table: <code class="docutils literal notranslate"><span class="pre">profiles_profile</span></code>.</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Field</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Constraints</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">AutoField</span></code></p></td>
-<td><p>primary key</p></td>
-<td><p>Internal identifier.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">user</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">OneToOneField(User)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">on_delete=CASCADE</span></code></p></td>
-<td><p>Link to the built-in Django user. Deleting the user deletes the profile.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">favorite_city</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">CharField(64)</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">blank=True</span></code></p></td>
-<td><p>Favorite city of the user (optional).</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-</section>
-<section id="relationships">
-<h3>Relationships<a class="headerlink" href="#relationships" title="Link to this heading">¶</a></h3>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>auth.User  1 &lt;-&gt; 0..1  Profile   (profiles_profile.user)
-Address    1 &lt;-&gt; 0..1  Letting   (lettings_letting.address)
-</pre></div>
-</div>
-<p>Both relationships are one-to-one with <code class="docutils literal notranslate"><span class="pre">on_delete=CASCADE</span></code>: deleting the
-referenced row deletes the dependent row.</p>
-</section>
-<section id="migrations">
-<h3>Migrations<a class="headerlink" href="#migrations" title="Link to this heading">¶</a></h3>
-<p>Schema changes are versioned with Django migrations (<code class="docutils literal notranslate"><span class="pre">lettings/migrations/</span></code>
-and <code class="docutils literal notranslate"><span class="pre">profiles/migrations/</span></code>). After pulling new migrations, apply them with:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
-</pre></div>
-</div>
-</section>
-</section>
-<section id="programming-interfaces">
-<span id="interfaces"></span><h2>Programming Interfaces<a class="headerlink" href="#programming-interfaces" title="Link to this heading">¶</a></h2>
-<p>The application exposes two kinds of interfaces: the <strong>HTTP interface</strong>
-(URL routes and views) consumed by browsers, and the <strong>Python interface</strong>
-(view functions and models) consumed by the Django framework and the tests.</p>
-<section id="http-routes">
-<h3>HTTP routes<a class="headerlink" href="#http-routes" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>URL</p></th>
-<th class="head"><p>Route name</p></th>
-<th class="head"><p>View</p></th>
-<th class="head"><p>Template</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">oc_lettings_site.views.index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">index.html</span></code></p></td>
-<td><p>Home page.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/admin/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">admin:*</span></code></p></td>
-<td><p>Django admin site</p></td>
-<td><p>admin templates</p></td>
-<td><p>Back-office (authentication required).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/lettings/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lettings:index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lettings.views.index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lettings/index.html</span></code></p></td>
-<td><p>List of all lettings.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/lettings/&lt;id&gt;/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lettings:letting</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lettings.views.letting</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">lettings/letting.html</span></code></p></td>
-<td><p>Detail page of one letting. Returns 404 if the id does not exist.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/profiles/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles:index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles.views.index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles/index.html</span></code></p></td>
-<td><p>List of all profiles.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/profiles/&lt;username&gt;/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles:profile</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles.views.profile</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profiles/profile.html</span></code></p></td>
-<td><p>Detail page of one profile. Returns 404 if the username does not exist.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/sentry-debug/</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">trigger_error</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">oc_lettings_site.views.trigger_error</span></code></p></td>
-<td><p>none</p></td>
-<td><p>Deliberately raises an exception to test the Sentry integration.</p></td>
-</tr>
-</tbody>
-</table>
-<p>Routes are declared in <code class="docutils literal notranslate"><span class="pre">oc_lettings_site/urls.py</span></code> (root configuration) and
-in the <code class="docutils literal notranslate"><span class="pre">urls.py</span></code> module of each application, under the <code class="docutils literal notranslate"><span class="pre">lettings</span></code> and
-<code class="docutils literal notranslate"><span class="pre">profiles</span></code> namespaces.</p>
-</section>
-<section id="views">
-<h3>Views<a class="headerlink" href="#views" title="Link to this heading">¶</a></h3>
-<p>Each view is a plain Python function with the signature
-<code class="docutils literal notranslate"><span class="pre">view(request,</span> <span class="pre">...)</span> <span class="pre">-&gt;</span> <span class="pre">HttpResponse</span></code>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Function</p></th>
-<th class="head"><p>Signature</p></th>
-<th class="head"><p>Behavior</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">oc_lettings_site.views.index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">index(request)</span></code></p></td>
-<td><p>Renders the home page.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">oc_lettings_site.views.trigger_error</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">trigger_error(request)</span></code></p></td>
-<td><p>Raises <code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code> (Sentry integration test).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lettings.views.index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">index(request)</span></code></p></td>
-<td><p>Renders all lettings; emits Sentry metrics.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lettings.views.letting</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">letting(request,</span> <span class="pre">letting_id)</span></code></p></td>
-<td><p>Renders one letting with its address, logs the visit to Sentry, or
-raises <code class="docutils literal notranslate"><span class="pre">Http404</span></code>.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">profiles.views.index</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">index(request)</span></code></p></td>
-<td><p>Renders all profiles; emits Sentry metrics.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">profiles.views.profile</span></code></p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">profile(request,</span> <span class="pre">username)</span></code></p></td>
-<td><p>Renders one profile, logs the visit to Sentry, or raises <code class="docutils literal notranslate"><span class="pre">Http404</span></code>.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="templates">
-<h3>Templates<a class="headerlink" href="#templates" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Template</p></th>
-<th class="head"><p>Purpose</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">templates/base.html</span></code></p></td>
-<td><p>Base layout (navigation, static assets) extended by all pages.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">templates/index.html</span></code></p></td>
-<td><p>Home page.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">templates/lettings/index.html</span></code></p></td>
-<td><p>Lettings list.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">templates/lettings/letting.html</span></code></p></td>
-<td><p>Letting detail.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">templates/profiles/index.html</span></code></p></td>
-<td><p>Profiles list.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">templates/profiles/profile.html</span></code></p></td>
-<td><p>Profile detail.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">templates/404.html</span></code> / <code class="docutils literal notranslate"><span class="pre">templates/500.html</span></code></p></td>
-<td><p>Custom error pages.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="monitoring-interface-sentry">
-<h3>Monitoring interface (Sentry)<a class="headerlink" href="#monitoring-interface-sentry" title="Link to this heading">¶</a></h3>
-<p>The views emit custom telemetry through <code class="docutils literal notranslate"><span class="pre">sentry-sdk</span></code>:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Metric / event</p></th>
-<th class="head"><p>Type</p></th>
-<th class="head"><p>Emitted by</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lettings.index.views</span></code> / <code class="docutils literal notranslate"><span class="pre">profiles.index.views</span></code></p></td>
-<td><p>counter</p></td>
-<td><p>Index views (page view count).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lettings.total_count</span></code> / <code class="docutils literal notranslate"><span class="pre">profiles.total_count</span></code></p></td>
-<td><p>gauge</p></td>
-<td><p>Index views (number of rows in the database).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lettings.index.query_time</span></code> / <code class="docutils literal notranslate"><span class="pre">profiles.index.query_time</span></code></p></td>
-<td><p>distribution (ms)</p></td>
-<td><p>Index views (database query duration).</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lettings.index.response_time</span></code> / <code class="docutils literal notranslate"><span class="pre">profiles.index.response_time</span></code></p></td>
-<td><p>distribution (ms)</p></td>
-<td><p>Index views (total processing time).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Letting</span> <span class="pre">detail</span> <span class="pre">page</span> <span class="pre">visited</span></code> / <code class="docutils literal notranslate"><span class="pre">Profile</span> <span class="pre">detail</span> <span class="pre">page</span> <span class="pre">visited</span></code></p></td>
-<td><p>message event</p></td>
-<td><p>Detail views (each visit, with extra context).</p></td>
-</tr>
-<tr class="row-odd"><td><p>exceptions</p></td>
-<td><p>error event</p></td>
-<td><p>Automatically, plus explicit <code class="docutils literal notranslate"><span class="pre">capture_exception</span></code> calls when a
-detail page raises <code class="docutils literal notranslate"><span class="pre">Http404</span></code>.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="administration-interface">
-<h3>Administration interface<a class="headerlink" href="#administration-interface" title="Link to this heading">¶</a></h3>
-<p>The Django admin site (<code class="docutils literal notranslate"><span class="pre">/admin/</span></code>) exposes CRUD operations on <code class="docutils literal notranslate"><span class="pre">Address</span></code>
-and <code class="docutils literal notranslate"><span class="pre">Letting</span></code> (registered in <code class="docutils literal notranslate"><span class="pre">lettings/admin.py</span></code> with all fields
-displayed in the list view) and on <code class="docutils literal notranslate"><span class="pre">Profile</span></code> (registered in
-<code class="docutils literal notranslate"><span class="pre">profiles/admin.py</span></code>), as well as on the built-in users and groups. Access
-requires a staff account created with <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">createsuperuser</span></code>.</p>
-</section>
-</section>
-<section id="user-guide">
-<span id="usage"></span><h2>User Guide<a class="headerlink" href="#user-guide" title="Link to this heading">¶</a></h2>
-<section id="actors">
-<h3>Actors<a class="headerlink" href="#actors" title="Link to this heading">¶</a></h3>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Actor</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>Visitor</p></td>
-<td><p>Anonymous user browsing the catalogs.</p></td>
-</tr>
-<tr class="row-odd"><td><p>Administrator</p></td>
-<td><p>Staff user managing content through the admin back-office.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="use-cases">
-<h3>Use cases<a class="headerlink" href="#use-cases" title="Link to this heading">¶</a></h3>
-<section id="uc-1-browse-the-home-page">
-<h4>UC-1 Browse the home page<a class="headerlink" href="#uc-1-browse-the-home-page" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Visitor.</p></li>
-<li><p><strong>Precondition:</strong> the site is running.</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">http://localhost:8000/</span></code>.</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> the home page displays links to the lettings and profiles
-catalogs.</p></li>
-</ul>
-</section>
-<section id="uc-2-browse-the-lettings-catalog">
-<h4>UC-2 Browse the lettings catalog<a class="headerlink" href="#uc-2-browse-the-lettings-catalog" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Visitor.</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">/lettings/</span></code> (or click the “Lettings” entry in the navigation bar).</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> all lettings are listed; each entry links to its detail page.</p></li>
-</ul>
-</section>
-<section id="uc-3-consult-a-letting">
-<h4>UC-3 Consult a letting<a class="headerlink" href="#uc-3-consult-a-letting" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Visitor.</p></li>
-<li><p><strong>Precondition:</strong> at least one letting exists.</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>From <code class="docutils literal notranslate"><span class="pre">/lettings/</span></code>, click a letting, or open <code class="docutils literal notranslate"><span class="pre">/lettings/&lt;id&gt;/</span></code> directly.</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> the detail page shows the title and the full address of the
-letting. The visit is logged to Sentry.</p></li>
-<li><p><strong>Alternative flow:</strong> an unknown id returns the custom 404 page and the
-exception is reported to Sentry.</p></li>
-</ul>
-</section>
-<section id="uc-4-browse-the-profiles-catalog">
-<h4>UC-4 Browse the profiles catalog<a class="headerlink" href="#uc-4-browse-the-profiles-catalog" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Visitor.</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">/profiles/</span></code> (or click the “Profiles” entry in the navigation bar).</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> all profiles are listed by username; each entry links to its
-detail page.</p></li>
-</ul>
-</section>
-<section id="uc-5-consult-a-profile">
-<h4>UC-5 Consult a profile<a class="headerlink" href="#uc-5-consult-a-profile" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Visitor.</p></li>
-<li><p><strong>Precondition:</strong> at least one profile exists.</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>From <code class="docutils literal notranslate"><span class="pre">/profiles/</span></code>, click a username, or open <code class="docutils literal notranslate"><span class="pre">/profiles/&lt;username&gt;/</span></code>
-directly.</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> the detail page shows the user information and the favorite
-city. The visit is logged to Sentry.</p></li>
-<li><p><strong>Alternative flow:</strong> an unknown username returns the custom 404 page and
-the exception is reported to Sentry.</p></li>
-</ul>
-</section>
-<section id="uc-6-manage-content">
-<h4>UC-6 Manage content<a class="headerlink" href="#uc-6-manage-content" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Administrator.</p></li>
-<li><p><strong>Precondition:</strong> a staff account exists (<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">createsuperuser</span></code>).</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">/admin/</span></code> and log in.</p></li>
-<li><p>Use the <em>Lettings</em> and <em>Profiles</em> sections to create, edit or delete
-addresses, lettings and profiles.</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> the changes are immediately visible on the public site.</p></li>
-</ul>
-</section>
-<section id="uc-7-test-error-monitoring">
-<h4>UC-7 Test error monitoring<a class="headerlink" href="#uc-7-test-error-monitoring" title="Link to this heading">¶</a></h4>
-<ul class="simple">
-<li><p><strong>Actor:</strong> Administrator / developer.</p></li>
-<li><p><strong>Precondition:</strong> <code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code> is configured.</p></li>
-<li><p><strong>Steps:</strong></p>
-<ol class="arabic simple">
-<li><p>Open <code class="docutils literal notranslate"><span class="pre">/sentry-debug/</span></code>.</p></li>
-</ol>
-</li>
-<li><p><strong>Result:</strong> a <code class="docutils literal notranslate"><span class="pre">ZeroDivisionError</span></code> is raised and reported to Sentry,
-confirming that the monitoring integration works.</p></li>
-</ul>
-</section>
-</section>
-</section>
-<section id="deployment-and-operations">
-<span id="deployment"></span><h2>Deployment and Operations<a class="headerlink" href="#deployment-and-operations" title="Link to this heading">¶</a></h2>
-<section id="pipeline-overview">
-<h3>Pipeline overview<a class="headerlink" href="#pipeline-overview" title="Link to this heading">¶</a></h3>
-<p>The delivery pipeline is fully automated with GitHub Actions:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>push (any branch)
-    |
-    v
-CI workflow (.github/workflows/ci.yml)
-    +-- compile : Django system check (python manage.py check)
-    +-- test    : pytest with coverage (--cov-fail-under=80)
-    +-- lint    : flake8
-    +-- package : build and push the Docker image (main branch only)
-                    |
-                    v  CI succeeded on main
-                  CD workflow (.github/workflows/cd.yml)
-                    +-- deploy : trigger a deploy on Render (Render API)
-</pre></div>
-</div>
-</section>
-<section id="continuous-integration">
-<h3>Continuous integration<a class="headerlink" href="#continuous-integration" title="Link to this heading">¶</a></h3>
-<p>The CI workflow (<code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code>) triggers on every push and runs
-four jobs sequentially on Python 3.13:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Job</p></th>
-<th class="head"><p>Content</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compile</span></code></p></td>
-<td><p>Installs the dependencies and runs <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span></code>.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span></code></p></td>
-<td><p>Runs <code class="docutils literal notranslate"><span class="pre">pytest</span></code> with coverage on <code class="docutils literal notranslate"><span class="pre">lettings</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles</span></code> and
-<code class="docutils literal notranslate"><span class="pre">oc_lettings_site</span></code>; fails below 80% coverage; uploads the HTML
-coverage report as an artifact.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lint</span></code></p></td>
-<td><p>Runs <code class="docutils literal notranslate"><span class="pre">flake8</span></code> on the whole repository.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">package</span></code></p></td>
-<td><p>On the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch only: builds the Docker image (multi-arch
-<code class="docutils literal notranslate"><span class="pre">linux/amd64</span></code> and <code class="docutils literal notranslate"><span class="pre">linux/arm64</span></code>) and pushes it to Docker Hub with
-two tags: the commit SHA and <code class="docutils literal notranslate"><span class="pre">latest</span></code>.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="continuous-deployment">
-<h3>Continuous deployment<a class="headerlink" href="#continuous-deployment" title="Link to this heading">¶</a></h3>
-<p>The CD workflow (<code class="docutils literal notranslate"><span class="pre">.github/workflows/cd.yml</span></code>) triggers when the CI
-workflow completes successfully on the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch. Its single <code class="docutils literal notranslate"><span class="pre">deploy</span></code>
-job calls the Render API to deploy the image tagged with the commit SHA:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fsS<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span><span class="s2">"https://api.render.com/v1/services/</span><span class="si">${</span><span class="nv">RENDER_SERVICE_ID</span><span class="si">}</span><span class="s2">/deploys"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="si">${</span><span class="nv">RENDER_API_KEY</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"image": "&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:&lt;commit-sha&gt;"}'</span>
-</pre></div>
-</div>
-<p>Because each image is tagged with its commit SHA, any previous version can be
-redeployed by triggering a deploy with the corresponding tag (rollback).</p>
-</section>
-<section id="docker-image">
-<h3>Docker image<a class="headerlink" href="#docker-image" title="Link to this heading">¶</a></h3>
-<p>The <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> is based on <code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code>, installs
-<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, copies the sources and starts the development server on
-port 8000 (or <code class="docutils literal notranslate"><span class="pre">$PORT</span></code> if defined). The <code class="docutils literal notranslate"><span class="pre">.env</span></code> file is <strong>not</strong> copied into
-the image (see <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code>): configuration must be provided through
-environment variables at runtime.</p>
-</section>
-<section id="configuration-and-secrets">
-<h3>Configuration and secrets<a class="headerlink" href="#configuration-and-secrets" title="Link to this heading">¶</a></h3>
-<p>Both workflows read their configuration from GitHub Actions secrets:</p>
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Secret</p></th>
-<th class="head"><p>Used by</p></th>
-<th class="head"><p>Description</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code></p></td>
-<td><p>CI, CD, runtime</p></td>
-<td><p>Django secret key.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code></p></td>
-<td><p>CI, CD, runtime</p></td>
-<td><p>Debug flag (<code class="docutils literal notranslate"><span class="pre">False</span></code> in production).</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code></p></td>
-<td><p>CI, CD, runtime</p></td>
-<td><p>Comma-separated list of served hostnames.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code></p></td>
-<td><p>CI, CD, runtime</p></td>
-<td><p>Sentry DSN for error monitoring.</p></td>
-</tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DOCKERHUB_USERNAME</span></code> / <code class="docutils literal notranslate"><span class="pre">DOCKERHUB_TOKEN</span></code></p></td>
-<td><p>CI (package)</p></td>
-<td><p>Docker Hub credentials used to push the image.</p></td>
-</tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RENDER_SERVICE_ID</span></code> / <code class="docutils literal notranslate"><span class="pre">RENDER_API_KEY</span></code></p></td>
-<td><p>CD</p></td>
-<td><p>Render service identifier and API key used to trigger deploys.</p></td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="running-the-image-locally">
-<h3>Running the image locally<a class="headerlink" href="#running-the-image-locally" title="Link to this heading">¶</a></h3>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:latest
-docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>oc-lettings<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span><span class="s2">"local-test-key"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">DEBUG</span><span class="o">=</span><span class="s2">"True"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>-e<span class="w"> </span><span class="nv">ALLOWED_HOSTS</span><span class="o">=</span><span class="s2">"localhost,127.0.0.1"</span><span class="w"> </span><span class="se">\</span>
-<span class="w">  </span>&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:latest
-</pre></div>
-</div>
-</section>
-<section id="monitoring">
-<h3>Monitoring<a class="headerlink" href="#monitoring" title="Link to this heading">¶</a></h3>
-<p>Errors and custom metrics are collected by Sentry (see
-<a class="reference internal" href="#interfaces"><span class="std std-ref">interfaces</span></a> for the list of emitted metrics). The
-<code class="docutils literal notranslate"><span class="pre">/sentry-debug/</span></code> route raises a deliberate exception to validate the
-integration after each deployment.</p>
-</section>
-<section id="operations-procedures">
-<h3>Operations procedures<a class="headerlink" href="#operations-procedures" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p><strong>Apply schema changes:</strong> push the new migrations; they are applied with
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">migrate</span></code> on the target environment.</p></li>
-<li><p><strong>Back up the database:</strong> copy the <code class="docutils literal notranslate"><span class="pre">oc-lettings-site.sqlite3</span></code> file
-(SQLite single-file database).</p></li>
-<li><p><strong>Rollback:</strong> trigger a Render deploy with the image tag of a previous
-commit SHA (images are kept on Docker Hub).</p></li>
-<li><p><strong>Rotate secrets:</strong> update the GitHub Actions secrets, then redeploy so the
-new values are injected.</p></li>
-</ul>
-</section>
-</section>
-</section>
-
-
-          </div>
-          
-        </div>
-      </div>
-      <div class="sphinxsidebar" role="navigation" aria-label="Main">
-        <div class="sphinxsidebarwrapper">
-<h1 class="logo"><a href="#">oc-lettings</a></h1>
-
-
-
-
-
-
-
-
-
-<search id="searchbox" style="display: none" role="search">
-    <div class="searchformwrapper">
-    <form class="search" action="search.html" method="get">
-      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
-      <input type="submit" value="Go" />
-    </form>
-    </div>
-</search>
-<script>document.getElementById('searchbox').style.display = "block"</script><h3>Navigation</h3>
-
-<div class="relations">
-<h3>Related Topics</h3>
+<p>Each part of the documentation is a separate page, listed in the table of
+contents below and in the navigation menu on the left.</p>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
 <ul>
-  <li><a href="#">Documentation overview</a><ul>
-  </ul></li>
+<li class="toctree-l1"><a class="reference internal" href="project_description.html">Project Description</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="project_description.html#purpose">Purpose</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project_description.html#main-features">Main features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project_description.html#applications">Applications</a></li>
+<li class="toctree-l2"><a class="reference internal" href="project_description.html#repository-layout">Repository layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#prerequisites">Prerequisites</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#get-the-sources">Get the sources</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#create-the-virtual-environment">Create the virtual environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#install-the-dependencies">Install the dependencies</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#configure-the-environment">Configure the environment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="installation.html#start-the-development-server">Start the development server</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#run-the-site-locally-macos-linux">Run the site locally (macOS / Linux)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#verify-the-installation">Verify the installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quick_start.html#run-with-docker">Run with Docker</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="technologies.html">Technologies and Languages</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="technologies.html#programming-languages">Programming languages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technologies.html#framework-and-libraries">Framework and libraries</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technologies.html#development-and-quality-tools">Development and quality tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="technologies.html#infrastructure">Infrastructure</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="database.html">Database and Data Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="database.html#database-engine">Database engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database.html#data-models">Data models</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database.html#relationships">Relationships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="database.html#migrations">Migrations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interfaces.html">Programming Interfaces</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html#http-routes">HTTP routes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html#views">Views</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html#templates">Templates</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html#monitoring-interface-sentry">Monitoring interface (Sentry)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html#administration-interface">Administration interface</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">User Guide</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#actors">Actors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="usage.html#use-cases">Use cases</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="deployment.html">Deployment and Operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#pipeline-overview">Pipeline overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#continuous-integration">Continuous integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#continuous-deployment">Continuous deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#docker-image">Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#configuration-and-secrets">Configuration and secrets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#running-the-image-locally">Running the image locally</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#monitoring">Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="deployment.html#operations-procedures">Operations procedures</a></li>
+</ul>
+</li>
 </ul>
 </div>
+</section>
 
 
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="project_description.html" class="btn btn-neutral float-right" title="Project Description" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
 
+  <hr/>
 
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quentin Tellier.</p>
+  </div>
 
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
 
-
-
+</footer>
         </div>
       </div>
-      <div class="clearer"></div>
-    </div>
-    <div class="footer">
-      &#169;2026, Quentin Tellier.
-      
-      |
-      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 9.2.0</a>
-      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
-      
-      |
-      <a href="_sources/index.rst.txt"
-          rel="nofollow">Page source</a>
-    </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
 
-    
-
-    
-  </body>
+</body>
 </html>

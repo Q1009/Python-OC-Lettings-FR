@@ -1,0 +1,264 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deployment and Operations &mdash; oc-lettings  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="prev" title="User Guide" href="usage.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            oc-lettings
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="project_description.html">Project Description</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="technologies.html">Technologies and Languages</a></li>
+<li class="toctree-l1"><a class="reference internal" href="database.html">Database and Data Models</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interfaces.html">Programming Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">User Guide</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Deployment and Operations</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#pipeline-overview">Pipeline overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#continuous-integration">Continuous integration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#continuous-deployment">Continuous deployment</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#docker-image">Docker image</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#configuration-and-secrets">Configuration and secrets</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#running-the-image-locally">Running the image locally</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#monitoring">Monitoring</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#operations-procedures">Operations procedures</a></li>
+</ul>
+</li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">oc-lettings</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Deployment and Operations</li>
+  <li class="wy-breadcrumbs-aside">
+    <a href="https://oc-lettings-m0gc.onrender.com"> Website homepage</a>
+  </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="deployment-and-operations">
+<span id="deployment"></span><h1>Deployment and Operations<a class="headerlink" href="#deployment-and-operations" title="Link to this heading"></a></h1>
+<section id="pipeline-overview">
+<h2>Pipeline overview<a class="headerlink" href="#pipeline-overview" title="Link to this heading"></a></h2>
+<p>The delivery pipeline is fully automated with GitHub Actions:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>push (any branch)
+    |
+    v
+CI workflow (.github/workflows/ci.yml)
+    +-- compile : Django system check (python manage.py check)
+    +-- test    : pytest with coverage (--cov-fail-under=80)
+    +-- lint    : flake8
+    +-- package : build and push the Docker image (main branch only)
+                    |
+                    v  CI succeeded on main
+                  CD workflow (.github/workflows/cd.yml)
+                    +-- deploy : trigger a deploy on Render (Render API)
+</pre></div>
+</div>
+</section>
+<section id="continuous-integration">
+<h2>Continuous integration<a class="headerlink" href="#continuous-integration" title="Link to this heading"></a></h2>
+<p>The CI workflow (<code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code>) triggers on every push and runs
+four jobs sequentially on Python 3.13:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Job</p></th>
+<th class="head"><p>Content</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">compile</span></code></p></td>
+<td><p>Installs the dependencies and runs <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">check</span></code>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">test</span></code></p></td>
+<td><p>Runs <code class="docutils literal notranslate"><span class="pre">pytest</span></code> with coverage on <code class="docutils literal notranslate"><span class="pre">lettings</span></code>, <code class="docutils literal notranslate"><span class="pre">profiles</span></code> and
+<code class="docutils literal notranslate"><span class="pre">oc_lettings_site</span></code>; fails below 80% coverage; uploads the HTML
+coverage report as an artifact.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lint</span></code></p></td>
+<td><p>Runs <code class="docutils literal notranslate"><span class="pre">flake8</span></code> on the whole repository.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">package</span></code></p></td>
+<td><p>On the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch only: builds the Docker image (multi-arch
+<code class="docutils literal notranslate"><span class="pre">linux/amd64</span></code> and <code class="docutils literal notranslate"><span class="pre">linux/arm64</span></code>) and pushes it to Docker Hub with
+two tags: the commit SHA and <code class="docutils literal notranslate"><span class="pre">latest</span></code>.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="continuous-deployment">
+<h2>Continuous deployment<a class="headerlink" href="#continuous-deployment" title="Link to this heading"></a></h2>
+<p>The CD workflow (<code class="docutils literal notranslate"><span class="pre">.github/workflows/cd.yml</span></code>) triggers when the CI
+workflow completes successfully on the <code class="docutils literal notranslate"><span class="pre">main</span></code> branch. Its single <code class="docutils literal notranslate"><span class="pre">deploy</span></code>
+job calls the Render API to deploy the image tagged with the commit SHA:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>curl<span class="w"> </span>-fsS<span class="w"> </span>-X<span class="w"> </span>POST<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span><span class="s2">"https://api.render.com/v1/services/</span><span class="si">${</span><span class="nv">RENDER_SERVICE_ID</span><span class="si">}</span><span class="s2">/deploys"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Authorization: Bearer </span><span class="si">${</span><span class="nv">RENDER_API_KEY</span><span class="si">}</span><span class="s2">"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-H<span class="w"> </span><span class="s2">"Content-Type: application/json"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-d<span class="w"> </span><span class="s1">'{"image": "&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:&lt;commit-sha&gt;"}'</span>
+</pre></div>
+</div>
+<p>Because each image is tagged with its commit SHA, any previous version can be
+redeployed by triggering a deploy with the corresponding tag (rollback).</p>
+</section>
+<section id="docker-image">
+<h2>Docker image<a class="headerlink" href="#docker-image" title="Link to this heading"></a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">Dockerfile</span></code> is based on <code class="docutils literal notranslate"><span class="pre">python:3.13-slim</span></code>, installs
+<code class="docutils literal notranslate"><span class="pre">requirements.txt</span></code>, copies the sources and starts the development server on
+port 8000 (or <code class="docutils literal notranslate"><span class="pre">$PORT</span></code> if defined). The <code class="docutils literal notranslate"><span class="pre">.env</span></code> file is <strong>not</strong> copied into
+the image (see <code class="docutils literal notranslate"><span class="pre">.dockerignore</span></code>): configuration must be provided through
+environment variables at runtime.</p>
+</section>
+<section id="configuration-and-secrets">
+<h2>Configuration and secrets<a class="headerlink" href="#configuration-and-secrets" title="Link to this heading"></a></h2>
+<p>Both workflows read their configuration from GitHub Actions secrets:</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Secret</p></th>
+<th class="head"><p>Used by</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SECRET_KEY</span></code></p></td>
+<td><p>CI, CD, runtime</p></td>
+<td><p>Django secret key.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">DEBUG</span></code></p></td>
+<td><p>CI, CD, runtime</p></td>
+<td><p>Debug flag (<code class="docutils literal notranslate"><span class="pre">False</span></code> in production).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">ALLOWED_HOSTS</span></code></p></td>
+<td><p>CI, CD, runtime</p></td>
+<td><p>Comma-separated list of served hostnames.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">SENTRY_DSN</span></code></p></td>
+<td><p>CI, CD, runtime</p></td>
+<td><p>Sentry DSN for error monitoring.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">DOCKERHUB_USERNAME</span></code> / <code class="docutils literal notranslate"><span class="pre">DOCKERHUB_TOKEN</span></code></p></td>
+<td><p>CI (package)</p></td>
+<td><p>Docker Hub credentials used to push the image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">RENDER_SERVICE_ID</span></code> / <code class="docutils literal notranslate"><span class="pre">RENDER_API_KEY</span></code></p></td>
+<td><p>CD</p></td>
+<td><p>Render service identifier and API key used to trigger deploys.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="running-the-image-locally">
+<h2>Running the image locally<a class="headerlink" href="#running-the-image-locally" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>pull<span class="w"> </span>&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:latest
+docker<span class="w"> </span>run<span class="w"> </span>-d<span class="w"> </span>--name<span class="w"> </span>oc-lettings<span class="w"> </span>-p<span class="w"> </span><span class="m">8000</span>:8000<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">SECRET_KEY</span><span class="o">=</span><span class="s2">"local-test-key"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">DEBUG</span><span class="o">=</span><span class="s2">"True"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-e<span class="w"> </span><span class="nv">ALLOWED_HOSTS</span><span class="o">=</span><span class="s2">"localhost,127.0.0.1"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>&lt;DOCKERHUB_USERNAME&gt;/oc-lettings:latest
+</pre></div>
+</div>
+</section>
+<section id="monitoring">
+<h2>Monitoring<a class="headerlink" href="#monitoring" title="Link to this heading"></a></h2>
+<p>Errors and custom metrics are collected by Sentry (see
+<a class="reference internal" href="interfaces.html#interfaces"><span class="std std-ref">interfaces</span></a> for the list of emitted metrics). The
+<code class="docutils literal notranslate"><span class="pre">/sentry-debug/</span></code> route raises a deliberate exception to validate the
+integration after each deployment.</p>
+</section>
+<section id="operations-procedures">
+<h2>Operations procedures<a class="headerlink" href="#operations-procedures" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>Apply schema changes:</strong> push the new migrations; they are applied with
+<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">manage.py</span> <span class="pre">migrate</span></code> on the target environment.</p></li>
+<li><p><strong>Back up the database:</strong> copy the <code class="docutils literal notranslate"><span class="pre">oc-lettings-site.sqlite3</span></code> file
+(SQLite single-file database).</p></li>
+<li><p><strong>Rollback:</strong> trigger a Render deploy with the image tag of a previous
+commit SHA (images are kept on Docker Hub).</p></li>
+<li><p><strong>Rotate secrets:</strong> update the GitHub Actions secrets, then redeploy so the
+new values are injected.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="usage.html" class="btn btn-neutral float-left" title="User Guide" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quentin Tellier.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

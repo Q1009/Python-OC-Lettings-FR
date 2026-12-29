@@ -1,0 +1,270 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Database and Data Models &mdash; oc-lettings  documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/doctools.js?v=fd6eb6e6"></script>
+      <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Programming Interfaces" href="interfaces.html" />
+    <link rel="prev" title="Technologies and Languages" href="technologies.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            oc-lettings
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">Contents:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="project_description.html">Project Description</a></li>
+<li class="toctree-l1"><a class="reference internal" href="installation.html">Installation</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quick_start.html">Quick Start Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="technologies.html">Technologies and Languages</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Database and Data Models</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#database-engine">Database engine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#data-models">Data models</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="#address-lettings-app">Address (<code class="docutils literal notranslate"><span class="pre">lettings</span></code> app)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#letting-lettings-app">Letting (<code class="docutils literal notranslate"><span class="pre">lettings</span></code> app)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#profile-profiles-app">Profile (<code class="docutils literal notranslate"><span class="pre">profiles</span></code> app)</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="#relationships">Relationships</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#migrations">Migrations</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="interfaces.html">Programming Interfaces</a></li>
+<li class="toctree-l1"><a class="reference internal" href="usage.html">User Guide</a></li>
+<li class="toctree-l1"><a class="reference internal" href="deployment.html">Deployment and Operations</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">oc-lettings</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Database and Data Models</li>
+  <li class="wy-breadcrumbs-aside">
+    <a href="https://oc-lettings-m0gc.onrender.com"> Website homepage</a>
+  </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="database-and-data-models">
+<span id="database"></span><h1>Database and Data Models<a class="headerlink" href="#database-and-data-models" title="Link to this heading"></a></h1>
+<section id="database-engine">
+<h2>Database engine<a class="headerlink" href="#database-engine" title="Link to this heading"></a></h2>
+<p>The application uses <strong>SQLite</strong> (see <code class="docutils literal notranslate"><span class="pre">DATABASES</span></code> in
+<code class="docutils literal notranslate"><span class="pre">oc_lettings_site/settings.py</span></code>). The database is stored in a single file,
+<code class="docutils literal notranslate"><span class="pre">oc-lettings-site.sqlite3</span></code>, at the repository root. A pre-filled database is
+shipped with the project; the schema can be recreated at any time with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+</pre></div>
+</div>
+</section>
+<section id="data-models">
+<h2>Data models<a class="headerlink" href="#data-models" title="Link to this heading"></a></h2>
+<p>Three business models are defined, spread over two applications. They rely on
+the built-in <code class="docutils literal notranslate"><span class="pre">django.contrib.auth</span></code> models (notably <code class="docutils literal notranslate"><span class="pre">User</span></code>).</p>
+<section id="address-lettings-app">
+<h3>Address (<code class="docutils literal notranslate"><span class="pre">lettings</span></code> app)<a class="headerlink" href="#address-lettings-app" title="Link to this heading"></a></h3>
+<p>Postal address of a letting. Database table: <code class="docutils literal notranslate"><span class="pre">lettings_address</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Constraints</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AutoField</span></code></p></td>
+<td><p>primary key</p></td>
+<td><p>Internal identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">number</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PositiveIntegerField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MaxValueValidator(9999)</span></code></p></td>
+<td><p>House number (at most 4 digits).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">street</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(64)</span></code></p></td>
+<td><p>required</p></td>
+<td><p>Street name.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">city</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(64)</span></code></p></td>
+<td><p>required</p></td>
+<td><p>City name.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(2)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MinLengthValidator(2)</span></code></p></td>
+<td><p>Two-letter state code.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zip_code</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PositiveIntegerField</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MaxValueValidator(99999)</span></code></p></td>
+<td><p>ZIP code (at most 5 digits).</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">country_iso_code</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(3)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MinLengthValidator(3)</span></code></p></td>
+<td><p>Three-letter ISO country code.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="letting-lettings-app">
+<h3>Letting (<code class="docutils literal notranslate"><span class="pre">lettings</span></code> app)<a class="headerlink" href="#letting-lettings-app" title="Link to this heading"></a></h3>
+<p>A rental property. Database table: <code class="docutils literal notranslate"><span class="pre">lettings_letting</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Constraints</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AutoField</span></code></p></td>
+<td><p>primary key</p></td>
+<td><p>Internal identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">title</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(256)</span></code></p></td>
+<td><p>required</p></td>
+<td><p>Title of the letting.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">address</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OneToOneField(Address)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">on_delete=CASCADE</span></code></p></td>
+<td><p>Address of the property. Each letting has exactly one address and each
+address belongs to at most one letting.</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="profile-profiles-app">
+<h3>Profile (<code class="docutils literal notranslate"><span class="pre">profiles</span></code> app)<a class="headerlink" href="#profile-profiles-app" title="Link to this heading"></a></h3>
+<p>Extension of the built-in Django user. Database table: <code class="docutils literal notranslate"><span class="pre">profiles_profile</span></code>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Field</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Constraints</p></th>
+<th class="head"><p>Description</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">id</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">AutoField</span></code></p></td>
+<td><p>primary key</p></td>
+<td><p>Internal identifier.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">user</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OneToOneField(User)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">on_delete=CASCADE</span></code></p></td>
+<td><p>Link to the built-in Django user. Deleting the user deletes the profile.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">favorite_city</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">CharField(64)</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">blank=True</span></code></p></td>
+<td><p>Favorite city of the user (optional).</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="relationships">
+<h2>Relationships<a class="headerlink" href="#relationships" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>auth.User  1 &lt;-&gt; 0..1  Profile   (profiles_profile.user)
+Address    1 &lt;-&gt; 0..1  Letting   (lettings_letting.address)
+</pre></div>
+</div>
+<p>Both relationships are one-to-one with <code class="docutils literal notranslate"><span class="pre">on_delete=CASCADE</span></code>: deleting the
+referenced row deletes the dependent row.</p>
+</section>
+<section id="migrations">
+<h2>Migrations<a class="headerlink" href="#migrations" title="Link to this heading"></a></h2>
+<p>Schema changes are versioned with Django migrations (<code class="docutils literal notranslate"><span class="pre">lettings/migrations/</span></code>
+and <code class="docutils literal notranslate"><span class="pre">profiles/migrations/</span></code>). After pulling new migrations, apply them with:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>manage.py<span class="w"> </span>migrate
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="technologies.html" class="btn btn-neutral float-left" title="Technologies and Languages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interfaces.html" class="btn btn-neutral float-right" title="Programming Interfaces" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, Quentin Tellier.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
