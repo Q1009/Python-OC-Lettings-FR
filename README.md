@@ -96,7 +96,7 @@ Test the published Docker image without installing Python or the project depende
 
 #### Pull the image
 
-- `docker pull <DOCKERHUB_USERNAME>/oc-lettings:latest`
+- `docker pull q1009/oc-lettings:latest`
 
 #### Run a container
 
