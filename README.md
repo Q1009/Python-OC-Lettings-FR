@@ -24,7 +24,7 @@ The generated page is then available at `docs/_build/html/index.html`: open it i
 - GitHub account with read access to this repository
 - Git CLI
 - SQLite3 CLI
-- Python interpreter, version 3.6 or higher
+- Python interpreter, version 3.13 (version used by the CI pipeline and the Docker image)
 
 In the rest of the local development documentation, it is assumed that the `python` command in your OS shell runs the Python interpreter above (unless a virtual environment is activated).
 
@@ -42,7 +42,7 @@ In the rest of the local development documentation, it is assumed that the `pyth
 - `apt-get install python3-venv` (If the previous step has errors with a package not found on Ubuntu)
 - Activate the environment: `source venv/bin/activate`
 - Confirm that the `python` command runs the Python interpreter in the virtual environment: `which python`
-- Confirm that the interpreter version is 3.6 or higher: `python --version`
+- Confirm that the interpreter version is 3.13: `python --version`
 - Confirm that the `pip` command runs the pip executable in the virtual environment: `which pip`
 - To deactivate the environment: `deactivate`
 
