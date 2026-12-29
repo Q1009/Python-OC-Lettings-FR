@@ -2,6 +2,21 @@
 
 Website for Orange County Lettings
 
+## Documentation
+
+The technical documentation (project description, installation, data model, programming interfaces, user guide, deployment) is written in reStructuredText and built with [Sphinx](https://www.sphinx-doc.org/). The sources are in the [`docs/`](docs/) directory.
+
+It is intended to be published on [Read the Docs](https://readthedocs.org/) — the link will be added here once the project is imported and the first build is published.
+
+### Build the HTML version locally
+
+In the CLI:
+
+- `cd docs`
+- `make html` (Windows: `.\make.bat html`)
+
+The generated page is then available at `docs/_build/html/index.html`: open it in a browser.
+
 ## Local Development
 
 ### Prerequisites

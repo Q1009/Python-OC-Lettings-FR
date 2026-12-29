@@ -4,3 +4,4 @@ pytest-django
 pytest-cov
 python-dotenv
 sentry-sdk
+sphinx
