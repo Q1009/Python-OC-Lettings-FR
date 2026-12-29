@@ -11,8 +11,9 @@ The published documentation is available on Read the Docs:
 
 ### Build the HTML version locally
 
-In the CLI:
+In the CLI (the documentation dependencies are separate from the project ones):
 
+- `pip install -r docs/requirements.txt` (first time only)
 - `cd docs`
 - `make html` (Windows: `.\make.bat html`)
 

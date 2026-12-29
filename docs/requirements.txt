@@ -1,0 +1,9 @@
+# Python dependencies required to build the documentation.
+# Used by Read the Docs (.readthedocs.yaml -> python.install) and for local
+# documentation builds. Kept separate from the root requirements.txt so the
+# production Docker image (which installs the root file) stays lean.
+# Versions are pinned to the ones installed in the local virtual environment
+# so Read the Docs builds match local builds; update them together when
+# upgrading Sphinx locally.
+sphinx==9.2.0
+sphinx-rtd-theme==3.1.1
