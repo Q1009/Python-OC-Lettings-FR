@@ -125,6 +125,37 @@ docker run -d --name oc-lettings -p 8000:8000 \
 - Start it again: `docker start oc-lettings`
 - Remove the container: `docker rm oc-lettings`
 
+## Monitoring with Sentry
+
+### How it is implemented
+
+- The `sentry-sdk` package (in `requirements.txt`) is initialized in `oc_lettings_site/settings.py` with `sentry_sdk.init()`, using the `DjangoIntegration`.
+- The DSN is read from the `SENTRY_DSN` environment variable (loaded from the `.env` file via `python-dotenv`). If the variable is unset or empty, the SDK initializes without a DSN and no data is sent.
+- The `DjangoIntegration` is configured with `middleware_spans=True`, `signals_spans=True` (with `pre_init`/`post_init` denylisted), `cache_spans=False` and `http_methods_to_capture=("GET",)`.
+- Tracing is enabled with `traces_sample_rate=1.0` and profiling with `profile_session_sample_rate=1.0` (`profile_lifecycle="trace"`). Both capture 100% of requests/sessions: reduce these rates in production.
+- The views in `lettings/views.py` and `profiles/views.py` contain custom instrumentation: Sentry metrics on the index pages, and `capture_message` / `capture_exception` calls on the detail pages.
+- The `/sentry-debug/` route (`oc_lettings_site/views.py`) deliberately raises a `ZeroDivisionError` to test the integration.
+
+### Setup
+
+1. Create a project on [sentry.io](https://sentry.io) (platform: Django) and copy its DSN.
+2. **Local development**: add `SENTRY_DSN=<your-dsn>` to the `.env` file at the repository root.
+3. **CI/CD**: add `SENTRY_DSN` as a GitHub Actions secret (used by both workflows) and as an environment variable of the Render service.
+4. **Verify**: start the site, open `http://localhost:8000/sentry-debug/`, and confirm the exception appears in the Sentry dashboard (Issues).
+
+### What it monitors
+
+| Category | What is collected |
+|----------|-------------------|
+| Errors | Unhandled exceptions are captured automatically. Detail pages additionally call `capture_exception` with context (username or letting id, requested URL) before raising `Http404`. |
+| Performance (tracing) | Transaction traces for incoming GET requests, including middleware and database signal spans (`traces_sample_rate`). |
+| Profiling | Function-level profiles of traced sessions (`profile_session_sample_rate`). |
+| Custom metrics | On each index page view: `lettings.index.views` / `profiles.index.views` (counter), `lettings.total_count` / `profiles.total_count` (gauge), `*.index.query_time` and `*.index.response_time` (distributions, in milliseconds). |
+| Custom events | `Letting detail page visited` / `Profile detail page visited` messages (`capture_message`, level `info`) with extra context: letting id and title, or username and favorite city, plus the requested URL. |
+| User information | User info collection is enabled (`data_collection={"user_info": True}`). |
+
+All of this is visible in the Sentry dashboard: **Issues** for errors, **Explore → Metrics** for the custom metrics, and **Performance/Profiles** for traces and profiles.
+
 ## Deployment
 
 ### Overview
