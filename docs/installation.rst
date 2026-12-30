@@ -67,6 +67,7 @@ this file with the following content:
    SECRET_KEY=any-long-random-string
    DEBUG=True
    ALLOWED_HOSTS=localhost,127.0.0.1
+   CSRF_TRUSTED_ORIGINS=
    SENTRY_DSN=
 
 .. list-table::
@@ -85,6 +86,14 @@ this file with the following content:
    * - ``ALLOWED_HOSTS``
      - yes
      - Comma-separated list of hostnames the site is allowed to serve.
+   * - ``CSRF_TRUSTED_ORIGINS``
+     - no
+     - Comma-separated list of trusted origins (with the scheme, e.g.
+       ``https://my-app.onrender.com``) allowed to send POST requests.
+       Required in production when the site is served over HTTPS behind a
+       reverse proxy (as on Render): without it, POST requests such as the
+       admin login fail with an "Origin checking failed" CSRF error.
+       Leave empty for local development.
    * - ``SENTRY_DSN``
      - no
      - Sentry DSN used for error monitoring and custom metrics.

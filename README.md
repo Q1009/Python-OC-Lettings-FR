@@ -113,6 +113,7 @@ docker run -d --name oc-lettings -p 8000:8000 \
 - `-p 8000:8000` publishes the container's port 8000 on your machine.
 - `SECRET_KEY` and `ALLOWED_HOSTS` are mandatory: the application crashes without them (the `.env` file is not copied into the image). Any value works locally — the key is only used to sign session cookies and CSRF tokens, it is not verified against anything. Do not reuse your production key.
 - `SENTRY_DSN` is optional; omit it locally.
+- `CSRF_TRUSTED_ORIGINS` is optional locally (only needed when the site is served over HTTPS behind a reverse proxy, as on Render); omit it.
 
 #### Test the site
 
@@ -186,6 +187,7 @@ Configure the following secrets in **Settings → Secrets and variables → Acti
 | `SECRET_KEY` | Django secret key (required, used by `settings.py`) |
 | `DEBUG` | `True` or `False` (default: `True` if absent) |
 | `ALLOWED_HOSTS` | Comma-separated list of allowed hosts, e.g.: `mysite.onrender.com,localhost` |
+| `CSRF_TRUSTED_ORIGINS` | Comma-separated list of trusted HTTPS origins for POST requests, e.g.: `https://mysite.onrender.com` (required in production, optional locally) |
 | `SENTRY_DSN` | Sentry DSN for error tracking (optional) |
 | `DOCKERHUB_USERNAME` | Docker Hub username |
 | `DOCKERHUB_TOKEN` | Docker Hub access token (Settings → Security → New access token) |
@@ -201,6 +203,7 @@ The Render service must be configured as a **Web Service** with the following se
   - `SECRET_KEY`: same value as the GitHub secret
   - `DEBUG`: `False` in production
   - `ALLOWED_HOSTS`: the Render domain, e.g.: `my-app.onrender.com`
+  - `CSRF_TRUSTED_ORIGINS`: the Render domain with the `https://` scheme, e.g.: `https://my-app.onrender.com`. Required since Django 4.0: without it, POST requests (e.g. the admin login) fail with `Origin checking failed - https://my-app.onrender.com does not match any trusted origins`, because Render's proxy forwards requests to Django over HTTP while the browser sends an `https://` origin.
   - `SENTRY_DSN`: (optional)
   - `PORT`: Render injects it automatically (default: 8000 in the Dockerfile)
 
@@ -239,3 +242,4 @@ Replace `<RENDER_SERVICE_ID>`, `<RENDER_API_KEY>`, `<DOCKERHUB_USERNAME>` and `<
 | `401` error on Render call | `RENDER_API_KEY` invalid or expired | Regenerate the API key on Render |
 | `404` error on Render call | `RENDER_SERVICE_ID` incorrect | Check the ID in the Render dashboard URL |
 | Image does not start on Render | Missing environment variables | Check `SECRET_KEY`, `ALLOWED_HOSTS`, `DEBUG` in the Render dashboard |
+| `403` on admin login: `Origin checking failed ... does not match any trusted origins` | `CSRF_TRUSTED_ORIGINS` missing or without the `https://` scheme | Set `CSRF_TRUSTED_ORIGINS=https://<your-app>.onrender.com` in the Render dashboard and redeploy |

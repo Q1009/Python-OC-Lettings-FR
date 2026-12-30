@@ -94,6 +94,12 @@ Both workflows read their configuration from GitHub Actions secrets:
    * - ``ALLOWED_HOSTS``
      - CI, CD, runtime
      - Comma-separated list of served hostnames.
+   * - ``CSRF_TRUSTED_ORIGINS``
+     - CI, CD, runtime
+     - Comma-separated list of trusted HTTPS origins for POST requests
+       (e.g. ``https://my-app.onrender.com``). Required on Render: the
+       proxy forwards requests to Django over HTTP, so without this
+       setting the admin login fails CSRF origin checking.
    * - ``SENTRY_DSN``
      - CI, CD, runtime
      - Sentry DSN for error monitoring.
